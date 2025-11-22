@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your Name — Portfolio</title>
+  <style>
+    :root{--bg:#ffffff;--dark:#0b0b0b;--muted:#8b8b8b;--accent:#5b21b6;--container:1100px}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; color:var(--dark); background:#fff}
+    a{color:inherit;text-decoration:none}
+    header{background:#0b0b0b;color:#fff;padding:18px 40px;position:sticky;top:0;z-index:50}
+    .nav{max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+    .nav .menu{display:flex;gap:20px;font-size:14px}
+    .btn-contact{background:transparent;border:2px solid #fff;padding:8px 16px;border-radius:20px;color:#fff}
+
+    .hero{max-width:var(--container);margin:40px auto;display:grid;grid-template-columns:1fr 560px;gap:40px;align-items:center;padding:0 20px}
+    .intro small{display:block;margin-bottom:18px;color:var(--muted);font-weight:600}
+    .intro h1{font-size:48px;margin:0 0 8px}
+    .intro p.role{letter-spacing:3px;color:var(--muted);margin:0 0 20px}
+    .socials{display:flex;gap:12px}
+    .soc{width:36px;height:36px;border-radius:6px;background:#f2f2f2;display:inline-grid;place-items:center}
+
+    .portrait{background:#9b9b9b;padding:40px;display:flex;justify-content:center;align-items:center}
+    .portrait img{max-width:100%;height:auto;border-radius:6px;object-fit:cover}
+
+    .section{max-width:var(--container);margin:60px auto;padding:0 20px}
+    .panel{border:3px solid var(--dark);display:inline-block;padding:14px 34px;letter-spacing:4px;font-weight:700}
+
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+    .card{min-height:80px}
+    .skills-grid{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+
+    .portfolio-hero{height:160px;background-image:url('assets/images/cover.jpg');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center}
+    .portfolio-hero .panel{background:rgba(255,255,255,0.95)}
+    .filters{display:flex;gap:18px;justify-content:center;margin:18px 0}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .grid img{width:100%;height:180px;object-fit:cover;display:block}
+
+    .contact{background:linear-gradient(#fff,#f3f3f3);padding:80px 20px}
+    form{max-width:520px;margin:40px auto;display:grid;gap:18px}
+    input[type=text], input[type=email], textarea{border:none;border-bottom:2px solid var(--dark);padding:10px 6px;font-size:14px;background:transparent}
+    textarea{min-height:140px;resize:vertical}
+    .submit{border:1px solid var(--dark);padding:10px 26px;display:inline-block;text-align:center;cursor:pointer}
+
+    footer{background:#0b0b0b;color:#fff;padding:26px 20px;text-align:center}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;gap:16px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:480px){.grid{grid-template-columns:1fr}.nav .menu{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Your Name</div>
+      <nav class="menu">
+        <a href="#about">About me</a>
+        <a href="#skills">Skills</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact" class="btn-contact">Contact me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <small>Hi, I am</small>
+        <h1>John Rey Tingal</h1>
+        <p class="role">FULL STACK DEVELOPER</p>
+        <div class="socials">
+          <a class="soc" aria-label="facebook">f</a>
+          <a class="soc" aria-label="email">✉</a>
+          <a class="soc" aria-label="phone">☎</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="assets/images/janjan.jpg" alt="Profile Photo">
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div style="text-align:center"><span class="panel">ABOUT ME</span></div>
+      <div class="three">
+        <div class="card"><h4>Design</h4><p class="muted">I design interfaces and experiences...</p></div>
+        <div class="card"><h4>Maintenance</h4><p class="muted">I maintain systems and fix bugs...</p></div>
+        <div class="card"><h4>Development</h4><p class="muted">I build web applications with PHP/MySQL...</p></div>
+      </div>
+
+      <div style="text-align:center;margin-top:36px"><span class="panel">SKILLS</span></div>
+      <div class="skills-grid">
+        <div>HTML5</div>
+        <div>CSS</div>
+        <div>Figma</div>
+        <div>NodeJS</div>
+        <div>MySQL</div>
+        <div>TypeScript</div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="portfolio-hero"><div class="panel">PORTFOLIO</div></div>
+      <div class="section">
+        <div class="filters">
+          <button onclick="filter('all')">All</button>
+          <button onclick="filter('code')">Code</button>
+          <button onclick="filter('design')">Design</button>
+        </div>
+
+        <div class="grid" id="grid">
+          <div class="item" data-cat="design"><img src="assets/images/portfolio1.jpg" alt="Project One"></div>
+          <div class="item" data-cat="code"><img src="assets/images/portfolio2.jpg" alt="Project Two"></div>
+          <div class="item" data-cat="design"><img src="assets/images/portfolio3.jpg" alt="Project Three"></div>
+          <div class="item" data-cat="code"><img src="assets/images/portfolio4.jpg" alt="Project Four"></div>
+          <div class="item" data-cat="code"><img src="assets/images/portfolio5.jpg" alt="Project Five"></div>
+          <div class="item" data-cat="design"><img src="assets/images/portfolio6.jpg" alt="Project Six"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div style="text-align:center"><span class="panel">CONTACT</span></div>
+
+      <form>
+        <input type="text" placeholder="Enter your name">
+        <input type="email" placeholder="Enter your email">
+        <input type="text" placeholder="Phone number">
+        <textarea placeholder="Your message"></textarea>
+        <button type="button" class="submit">SUBMIT</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div style="max-width:var(--container);margin:0 auto;padding:6px 20px">
+      © 2025 Your Name — All rights reserved
+    </div>
+  </footer>
+
+  <script>
+    function filter(cat){
+      const items = document.querySelectorAll('#grid .item');
+      items.forEach(it => {
+        if(cat==='all' || it.dataset.cat === cat) it.style.display='block';
+        else it.style.display='none';
+      });
+    }
+  </script>
+
+</body>
+</html>
